@@ -2,6 +2,110 @@ from flask import Flask, render_template, abort, send_from_directory
 
 app = Flask(__name__)
 
+
+# LOYAL_BATCH_PASSWORD_LOCK_V1
+import os
+import re
+import secrets
+from datetime import timedelta
+from flask import request, redirect, url_for, session
+from werkzeug.security import check_password_hash
+from batch_passwords import BATCH_PASSWORD_HASHES
+
+app.secret_key = os.environ.get("LOYAL_SECRET_KEY") or secrets.token_hex(32)
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=12)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = (
+    os.environ.get("LOYAL_COOKIE_SECURE", "0") == "1"
+)
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+def loyal_batch_key(path):
+    if path in (
+        "/batches/bihar-stet-full-exam.html",
+        "/batches/bihar-stet-2024-practice.html",
+        "/static/legacy/bihar-stet-full-exam.html",
+        "/static/legacy/bihar-stet-2024-practice.html",
+    ):
+        return "bihar-stet"
+
+    if re.fullmatch(
+        r"/batches/upsssc-pet-(2021|2022|2023|2024|2025)\.html",
+        path
+    ):
+        return "upsssc-pet"
+
+    if re.fullmatch(
+        r"/static/legacy/pet(2021|2022|2023|2024|2025)\.html",
+        path
+    ):
+        return "upsssc-pet"
+
+    if path.startswith("/batches/"):
+        slug = path[len("/batches/"):].strip("/")
+        if slug in BATCH_PASSWORD_HASHES:
+            return slug
+
+    return None
+
+@app.before_request
+def loyal_protect_batch_pages():
+    key = loyal_batch_key(request.path)
+    if key is None:
+        return None
+
+    unlocked = session.get("loyal_unlocked_batches", [])
+    if key not in unlocked:
+        return redirect(url_for(
+            "loyal_batch_password",
+            batch_key=key,
+            next=request.path
+        ))
+    return None
+
+@app.route("/batch-login/<batch_key>", methods=["GET", "POST"])
+def loyal_batch_password(batch_key):
+    if batch_key not in BATCH_PASSWORD_HASHES:
+        abort(404)
+
+    next_url = request.args.get("next", "/")
+    if not next_url.startswith("/batches/") or next_url.startswith("//"):
+        next_url = "/"
+
+    csrf = session.get("loyal_batch_csrf")
+    if not csrf:
+        csrf = secrets.token_urlsafe(32)
+        session["loyal_batch_csrf"] = csrf
+
+    error = ""
+    if request.method == "POST":
+        submitted_csrf = request.form.get("csrf_token", "")
+
+        if not secrets.compare_digest(submitted_csrf, csrf):
+            error = "Session expired. Refresh and try again."
+        elif check_password_hash(
+            BATCH_PASSWORD_HASHES[batch_key],
+            request.form.get("password", "")
+        ):
+            unlocked = set(session.get("loyal_unlocked_batches", []))
+            unlocked.add(batch_key)
+            session["loyal_unlocked_batches"] = sorted(unlocked)
+            session.permanent = True
+            return redirect(next_url)
+        else:
+            error = "गलत पासवर्ड। कृपया दोबारा प्रयास करें।"
+
+    batch = next((b for b in BATCHES if b["slug"] == batch_key), None)
+    batch_name = batch["name"] if batch else batch_key
+
+    return render_template(
+        "batch_password.html",
+        batch_name=batch_name,
+        error=error,
+        csrf_token=csrf
+    )
+
+
 # LOYAL_SECURITY_HEADERS_V1
 @app.after_request
 def add_security_headers(response):
