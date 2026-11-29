@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>My Enrolled Batches | LOYAL GLOBAL STUDIES</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#061832;color:white;font-family:Arial,sans-serif}
+main{max-width:850px;margin:auto}
+h1{color:#ffd45a}
+.card{padding:18px;margin:14px 0;border:1px solid #b88c2b;border-radius:14px;background:#0b2850}
+a{color:#ffd45a}
+</style>
+</head>
+<body><main>
+<p><a href="/">← LOYAL GLOBAL STUDIES</a></p>
+<h1>My Enrolled Batches</h1>
+{% if batches %}
+{% for batch in batches %}
+<section class="card">
+<h2>{{ batch.name }}</h2>
+<p>{{ batch.description }}</p>
+<a href="/batches/{{ batch.slug }}">OPEN CLASSROOM →</a>
+</section>
+{% endfor %}
+{% else %}
+<p>अभी कोई बैच Enroll नहीं है। Homepage से Enroll Now चुनें।</p>
+{% endif %}
+</main></body></html>

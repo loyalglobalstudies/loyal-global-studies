@@ -61,6 +61,10 @@ def loyal_protect_batch_pages():
             batch_key=key,
             next=request.path
         ))
+
+    enrolled = set(session.get("loyal_enrolled_batches", []))
+    enrolled.add(key)
+    session["loyal_enrolled_batches"] = sorted(enrolled)
     return None
 
 @app.route("/batch-login/<batch_key>", methods=["GET", "POST"])
@@ -367,6 +371,13 @@ def bihar_stet_full_exam():
 @app.route("/batches/bihar-stet-2024-practice.html")
 def bihar_stet_2024_practice():
     return send_from_directory("static/legacy", "bihar-stet-2024-practice.html")
+
+
+@app.route("/my-batches")
+def my_batches():
+    enrolled = set(session.get("loyal_enrolled_batches", []))
+    selected_batches = [b for b in BATCHES if b["slug"] in enrolled]
+    return render_template("my_batches.html", batches=selected_batches)
 
 
 @app.route("/batches/<slug>")

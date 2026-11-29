@@ -20,6 +20,7 @@
     <span class="brand-name">LOYAL GLOBAL STUDIES <span class="heart">♥</span></span>
   </a>
   <a class="menu-link" href="#about">Discover <span>↗</span></a>
+  <a class="menu-link" href="/my-batches">My Enrolled Batches</a>
 </header>
 
 
@@ -157,6 +158,10 @@
             <p>{{ batch.description }}</p>
             <span class="batch-open">Open Classroom <span>→</span></span>
           </div>
+        </a>
+        <a href="/batches/{{ batch.slug }}"
+           style="display:block;margin:0 14px 14px;padding:11px;text-align:center;border-radius:10px;background:#ffd45a;color:#061832;font-weight:900;text-decoration:none;">
+          ENROLL NOW →
         </a>
         <button class="favorite-button" type="button"
                 aria-label="Add {{ batch.name }} to favorites"
