@@ -351,7 +351,16 @@ BATCHES = [
 
 @app.route("/")
 def home():
-    return render_template("index.html", batches=BATCHES)
+    enrolled = set(session.get("loyal_enrolled_batches", []))
+    enrolled_batches = [
+        batch for batch in BATCHES
+        if batch["slug"] in enrolled
+    ]
+    return render_template(
+        "index.html",
+        batches=BATCHES,
+        enrolled_batches=enrolled_batches
+    )
 
 @app.route("/batches/upsssc-pet-<int:year>.html")
 def pet_year_page(year):

@@ -80,6 +80,31 @@
       <span class="library-total">{{ batches|length }} Batches</span>
     </div>
 
+    <section class="my-enrolled-section" aria-label="My Enrolled Batches"
+             style="margin:24px 0;padding:20px;border:1px solid #b88c2b;border-radius:16px;background:linear-gradient(135deg,#0b2850,#10213d);">
+      <h2 style="margin:0 0 14px;color:#ffd45a;">MY ENROLLED BATCHES</h2>
+      {% if enrolled_batches %}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+        {% for batch in enrolled_batches %}
+        <article style="padding:15px;border:1px solid #b88c2b;border-radius:12px;background:#061832;">
+          {% if batch.slug in batch_images %}
+          <img src="{{ url_for('static', filename=batch_images[batch.slug]) }}"
+               alt="{{ batch.name }}" loading="lazy"
+               style="width:100%;height:115px;object-fit:cover;border-radius:8px;">
+          {% endif %}
+          <h3 style="color:#fff;">{{ batch.name }}</h3>
+          <a href="/batches/{{ batch.slug }}"
+             style="display:inline-block;padding:10px 14px;border-radius:8px;background:#ffd45a;color:#061832;font-weight:900;text-decoration:none;">
+            OPEN CLASSROOM →
+          </a>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p style="color:#fff;margin:0;">अभी कोई बैच Enroll नहीं है। बैच चुनें और Enroll Now करें।</p>
+      {% endif %}
+    </section>
+
     <div class="batch-tools">
       <input id="batchSearch" type="search"
              placeholder="बैच का नाम खोजें..."
