@@ -337,6 +337,12 @@ BATCHES = [
         'description': 'Recorded World Map Batch. Fee ₹200.',
         'category': 'UPSC',
     },
+    {
+        "slug": "psir-optional-hindi-medium",
+        "name": "PSIR Optional – Hindi Medium",
+        "description": "Political Science and International Relations optional course with test series and copy evaluation.",
+        "category": "UPSC Optional"
+    },
 ]
 
 @app.route("/")
