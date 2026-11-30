@@ -13,7 +13,7 @@ from werkzeug.security import check_password_hash
 from batch_passwords import BATCH_PASSWORD_HASHES
 
 app.secret_key = os.environ.get("LOYAL_SECRET_KEY") or secrets.token_hex(32)
-app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=12)
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(days=3650)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SECURE"] = (
     os.environ.get("LOYAL_COOKIE_SECURE", "0") == "1"
