@@ -15,17 +15,32 @@
 <div class="ambient ambient-one"></div>
 <div class="ambient ambient-two"></div>
 
-<header class="topbar">
-  <a class="brand" href="/">
+<header class="topbar loyal-topbar">
+  <a class="brand" href="/" aria-label="LOYAL Global Studies Home">
     <span class="brand-name">LOYAL GLOBAL STUDIES <span class="heart">♥</span></span>
+    <span class="brand-subtitle">LEARN • GROW • ACHIEVE</span>
   </a>
-  <a class="menu-link" href="#about">Discover <span>↗</span></a>
-  <a class="menu-link" href="/my-batches">My Enrolled Batches</a>
+
+  <button class="loyal-menu-toggle" id="loyalMenuToggle"
+          type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="loyalMainNav">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="loyal-main-nav" id="loyalMainNav" aria-label="Main navigation">
+    <a href="/" class="loyal-nav-link">Home</a>
+    <a href="#my-enrolled" class="loyal-nav-link">My Batches</a>
+    <a href="#batches" class="loyal-nav-link">All Batches</a>
+    <a href="#batchSearch" class="loyal-nav-link">Search</a>
+    <a href="#batchCategory" class="loyal-nav-link">Categories</a>
+    <a href="#favoritesToggle" class="loyal-nav-link">♡ Favorites</a>
+  </nav>
 </header>
+<!-- END LOYAL RESPONSIVE NAVIGATION -->
 
 
 <main>
-  <section class="loyal-library-hero" aria-label="LOYAL Global Studies">
+  <section class="loyal-library-hero" id="home" aria-label="LOYAL Global Studies">
     <div class="loyal-library-hero__image-wrap">
       <img
         class="loyal-library-hero__image"
@@ -80,7 +95,7 @@
       <span class="library-total">{{ batches|length }} Batches</span>
     </div>
 
-    <section class="my-enrolled-section" aria-label="My Enrolled Batches"
+    <section class="my-enrolled-section" id="my-enrolled" aria-label="My Enrolled Batches"
              style="margin:24px 0;padding:20px;border:1px solid #b88c2b;border-radius:16px;background:linear-gradient(135deg,#0b2850,#10213d);">
       <h2 style="margin:0 0 14px;color:#ffd45a;">MY ENROLLED BATCHES</h2>
       {% if enrolled_batches %}
@@ -370,6 +385,45 @@
 })();
 </script>
 
+
+
+<script>
+(() => {
+  const toggle = document.getElementById('loyalMenuToggle');
+  const nav = document.getElementById('loyalMainNav');
+  if (!toggle || !nav) return;
+
+  function closeMenu() {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+  }
+
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      closeMenu();
+    } else {
+      nav.classList.add('is-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+    }
+  });
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeMenu();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 760) closeMenu();
+  });
+})();
+</script>
+<!-- END LOYAL RESPONSIVE NAVIGATION -->
 
 <script src="{{ url_for('static', filename='js/pwa-register.js') }}" defer></script>
 
