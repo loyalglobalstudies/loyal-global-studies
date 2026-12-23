@@ -427,5 +427,36 @@
 
 <script src="{{ url_for('static', filename='js/pwa-register.js') }}" defer></script>
 
-</body>
+
+<!-- LOYAL BATCH FIRE CLICK -->
+<script>
+(() => {
+  const grid = document.getElementById('batchGrid');
+  if (!grid) return;
+
+  grid.addEventListener('click', event => {
+    const link = event.target.closest(
+      '.premium-batch-card a[href^="/batches/"]'
+    );
+    if (!link || event.target.closest('.favorite-button')) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const card = link.closest('.premium-batch-card');
+    if (!card) return;
+
+    event.preventDefault();
+    card.classList.remove('fire-active');
+    void card.offsetWidth;
+    card.classList.add('fire-active');
+
+    window.setTimeout(() => {
+      window.location.assign(link.href);
+    }, 320);
+  });
+})();
+</script>
+\n</body>
 </html>

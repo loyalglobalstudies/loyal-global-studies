@@ -950,3 +950,197 @@ html {
   }
 }
 /* END LOYAL RESPONSIVE NAVIGATION */
+
+/* =========================================
+   LOYAL GLOBAL STUDIES
+   FULL SCREEN SINGLE COLUMN BATCH DESIGN
+========================================= */
+
+.batch-library {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 24px clamp(12px, 3vw, 42px) 55px !important;
+  box-sizing: border-box;
+}
+
+#batchGrid.batch-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 13px !important;
+  width: 100% !important;
+}
+
+#batchGrid .premium-batch-card {
+  --batch-accent: #ffd45a;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(110px, 190px) minmax(0, 1fr);
+  align-items: center;
+  width: 100% !important;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--batch-accent) 65%, transparent);
+  border-left: 5px solid var(--batch-accent);
+  border-radius: 15px;
+  background: linear-gradient(110deg, #102747, #07162c 75%);
+  box-shadow: 0 7px 22px rgba(0,0,0,.22);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+#batchGrid .premium-batch-card:nth-child(8n+1) { --batch-accent:#ffd45a; }
+#batchGrid .premium-batch-card:nth-child(8n+2) { --batch-accent:#55c8ff; }
+#batchGrid .premium-batch-card:nth-child(8n+3) { --batch-accent:#ff8b72; }
+#batchGrid .premium-batch-card:nth-child(8n+4) { --batch-accent:#a78bfa; }
+#batchGrid .premium-batch-card:nth-child(8n+5) { --batch-accent:#55d6a0; }
+#batchGrid .premium-batch-card:nth-child(8n+6) { --batch-accent:#ff91c8; }
+#batchGrid .premium-batch-card:nth-child(8n+7) { --batch-accent:#f5ad42; }
+#batchGrid .premium-batch-card:nth-child(8n)   { --batch-accent:#8ed5e8; }
+
+#batchGrid .premium-batch-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--batch-accent);
+  box-shadow: 0 8px 25px color-mix(in srgb, var(--batch-accent) 18%, transparent);
+}
+
+#batchGrid .batch-card-link {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+#batchGrid .batch-thumbnail,
+#batchGrid .batch-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 125px;
+  max-height: 170px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #0b1d36;
+}
+
+#batchGrid .batch-placeholder {
+  color: var(--batch-accent);
+}
+
+#batchGrid .batch-card-content {
+  min-width: 0;
+  padding: 16px 48px 16px 19px;
+}
+
+#batchGrid .batch-category,
+#batchGrid .batch-open {
+  color: var(--batch-accent);
+}
+
+#batchGrid .batch-card-content h3 {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
+#batchGrid .batch-card-content p {
+  min-height: 0;
+}
+
+#batchGrid .premium-batch-card > a:not(.batch-card-link) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  margin: 0 48px 12px 19px !important;
+  width: fit-content;
+  padding: 8px 15px !important;
+  background: var(--batch-accent) !important;
+}
+
+#batchGrid .favorite-button {
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  border-color: var(--batch-accent);
+}
+
+/* Small fire animation on batch click */
+#batchGrid .premium-batch-card.fire-active::after {
+  content: "🔥";
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 50%;
+  font-size: 32px;
+  pointer-events: none;
+  animation: loyalBatchFire .55s ease-out forwards;
+}
+
+@keyframes loyalBatchFire {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(.4); }
+  35% { opacity: 1; transform: translate(-50%, -10px) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -42px) scale(.8); }
+}
+
+@media(max-width:600px) {
+  .batch-library {
+    padding: 17px 9px 38px !important;
+  }
+
+  #batchGrid.batch-grid {
+    gap: 10px !important;
+  }
+
+  #batchGrid .premium-batch-card {
+    grid-template-columns: 100px minmax(0, 1fr);
+    border-radius: 12px;
+  }
+
+  #batchGrid .batch-thumbnail,
+  #batchGrid .batch-placeholder {
+    min-height: 105px;
+    max-height: 130px;
+    aspect-ratio: 1 / 1;
+  }
+
+  #batchGrid .batch-card-content {
+    padding: 12px 35px 12px 11px;
+  }
+
+  #batchGrid .batch-card-content h3 {
+    font-size: .91rem;
+  }
+
+  #batchGrid .batch-card-content p {
+    font-size: .73rem;
+  }
+
+  #batchGrid .batch-open {
+    font-size: .72rem;
+    margin-top: 8px;
+  }
+
+  #batchGrid .premium-batch-card > a:not(.batch-card-link) {
+    grid-column: 2;
+    margin: 0 35px 9px 11px !important;
+    padding: 7px 10px !important;
+    font-size: .72rem;
+  }
+
+  #batchGrid .favorite-button {
+    width: 29px;
+    height: 29px;
+    top: 7px;
+    right: 7px;
+    font-size: 1rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #batchGrid .premium-batch-card,
+  #batchGrid .premium-batch-card.fire-active::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* END LOYAL FULL SCREEN BATCH DESIGN */
