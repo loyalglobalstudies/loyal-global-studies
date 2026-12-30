@@ -1144,3 +1144,295 @@ html {
 }
 
 /* END LOYAL FULL SCREEN BATCH DESIGN */
+
+/* LOYAL CARD OVERLAP AND MOBILE FIX */
+#batchGrid .batch-card-link {
+  grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) !important;
+  grid-row: 1 !important;
+}
+
+#batchGrid .premium-batch-card > a:not(.batch-card-link) {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  justify-self: start !important;
+  margin: 0 12px 12px 19px !important;
+}
+
+@media (max-width: 600px) {
+  #batchGrid .batch-card-link {
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+  }
+
+  #batchGrid .premium-batch-card > a:not(.batch-card-link) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin: 0 8px 10px 11px !important;
+  }
+}
+/* END CARD FIX */
+
+/* ==========================================
+   LOYAL GLOBAL STUDIES - TRUE FULL WIDTH
+   MOBILE + DESKTOP FINAL LAYOUT
+========================================== */
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+main {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.loyal-library-hero {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto 24px !important;
+  padding: 7px !important;
+  box-sizing: border-box;
+}
+
+.loyal-library-hero__image-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 10px;
+}
+
+.loyal-library-hero__image {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+}
+
+.batch-library {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 22px 16px 45px !important;
+  box-sizing: border-box;
+}
+
+#batchGrid.batch-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+#batchGrid .premium-batch-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto;
+  width: 100% !important;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-left: 5px solid var(--batch-accent, #ffd45a);
+}
+
+#batchGrid .batch-card-link {
+  display: grid !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  grid-template-columns: minmax(100px, 20%) minmax(0, 1fr) !important;
+  align-items: center;
+  min-width: 0;
+}
+
+#batchGrid .batch-thumbnail,
+#batchGrid .batch-placeholder {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 120px;
+  max-height: 170px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+#batchGrid .batch-card-content {
+  min-width: 0;
+  padding: 15px 42px 15px 16px !important;
+  overflow-wrap: anywhere;
+}
+
+#batchGrid .premium-batch-card > a:not(.batch-card-link) {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  align-self: start !important;
+  justify-self: start !important;
+  margin: 0 10px 12px 16px !important;
+  width: fit-content;
+}
+
+#batchGrid .favorite-button {
+  z-index: 4;
+}
+
+#my-enrolled {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#my-enrolled > div {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100%;
+  gap: 12px;
+}
+
+.batch-tools {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media(max-width: 600px) {
+  .loyal-library-hero {
+    padding: 5px !important;
+    margin-bottom: 17px !important;
+  }
+
+  .batch-library {
+    padding: 17px 12px 35px !important;
+  }
+
+  .library-heading {
+    gap: 8px;
+  }
+
+  .batch-tools {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+
+  .batch-tools input {
+    grid-column: 1 / -1;
+  }
+
+  #batchGrid .batch-card-link {
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+  }
+
+  #batchGrid .batch-thumbnail,
+  #batchGrid .batch-placeholder {
+    min-height: 112px;
+    max-height: 130px;
+  }
+
+  #batchGrid .batch-card-content {
+    padding: 11px 32px 11px 10px !important;
+  }
+
+  #batchGrid .batch-card-content h3 {
+    font-size: .92rem;
+    line-height: 1.35;
+  }
+
+  #batchGrid .batch-card-content p {
+    font-size: .72rem;
+    line-height: 1.4;
+  }
+
+  #batchGrid .premium-batch-card > a:not(.batch-card-link) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    margin: 0 7px 9px 10px !important;
+    padding: 7px 10px !important;
+    font-size: .72rem;
+  }
+
+  #my-enrolled {
+    padding: 15px !important;
+  }
+}
+
+/* END LOYAL TRUE FULL WIDTH */
+
+/* FINAL BATCH CARD GRID ALIGNMENT */
+#batchGrid .premium-batch-card {
+  grid-template-columns: minmax(110px, 190px) minmax(0, 1fr) !important;
+  grid-template-rows: auto auto !important;
+}
+
+#batchGrid .batch-card-link {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+
+#batchGrid .premium-batch-card > a:not(.batch-card-link) {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+}
+
+@media(max-width:600px) {
+  #batchGrid .premium-batch-card {
+    grid-template-columns: 100px minmax(0, 1fr) !important;
+  }
+}
+/* END FINAL CARD ALIGNMENT */
+
+/* LOYAL GLOBAL STUDIES - COMPACT DESKTOP BATCH LAYOUT */
+@media (min-width: 901px) {
+  .batch-library {
+    width: min(1180px, calc(100% - 48px)) !important;
+    max-width: 1180px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+
+  #batchGrid.batch-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+    width: 100% !important;
+  }
+
+  #batchGrid .premium-batch-card {
+    min-width: 0 !important;
+    grid-template-columns: minmax(105px, 38%) minmax(0, 1fr) !important;
+  }
+
+  .batch-tools {
+    max-width: 100% !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .batch-library {
+    width: calc(100% - 32px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  #batchGrid.batch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 15px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .batch-library {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  #batchGrid.batch-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+/* END COMPACT DESKTOP BATCH LAYOUT */
