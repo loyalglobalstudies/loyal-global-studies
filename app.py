@@ -347,6 +347,12 @@ BATCHES = [
         "description": "Political Science and International Relations optional course with test series and copy evaluation.",
         "category": "UPSC Optional"
     },
+    {
+        "slug": "history-optional-hindi-medium",
+        "name": "History Optional – Hindi Medium",
+        "description": "History Optional course in Hindi Medium with test series and copy evaluation.",
+        "category": "UPSC Optional"
+    },
 ]
 
 @app.route("/")
