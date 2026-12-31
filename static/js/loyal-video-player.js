@@ -100,7 +100,9 @@
     const next = el("button", "", "Next →");
     const done = el("button", "", "✓ Complete");
     const full = el("button", "", "⛶ Fullscreen");
-    controls.append(prev, next, done, full);
+    const rotate = el("button", "", "↻ Rotate");
+    rotate.type = "button";
+    controls.append(prev, next, done, full, rotate);
 
     const status = el("div", "lvp-status", "");
     main.append(now, videoBox, controls, status);
@@ -157,11 +159,12 @@
       const frame = el("iframe", "lvp-frame");
       frame.src = "https://www.youtube-nocookie.com/embed/" +
         encodeURIComponent(lecture.id) +
-        "?rel=0&modestbranding=1";
+        "?rel=0&modestbranding=1&controls=1&playsinline=1&fs=1";
       frame.title = lecture.title;
       frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       frame.allowFullscreen = true;
-      frame.loading = "lazy";
+      frame.loading = "eager";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
       videoBox.append(frame);
 
       now.textContent = teachers[activeTeacher].name + " · " + lecture.title;
@@ -218,9 +221,16 @@
     }
 
     function closePlayer() {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      if (screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (_) {}
+      }
       overlay.hidden = true;
       videoBox.replaceChildren(el("div", "lvp-placeholder", "Lecture select करें"));
       document.body.classList.remove("lvp-open");
+      full.textContent = "⛶ Fullscreen";
     }
 
     search.addEventListener("input", () => {
@@ -250,11 +260,48 @@
       showVideo();
     });
 
-    full.addEventListener("click", () => {
-      if (videoBox.requestFullscreen) {
-        videoBox.requestFullscreen().catch(() => {});
-      } else {
-        status.textContent = "इस browser में fullscreen उपलब्ध नहीं है।";
+    full.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === dialog) {
+          await document.exitFullscreen();
+        } else if (dialog.requestFullscreen) {
+          await dialog.requestFullscreen();
+        } else {
+          status.textContent = "इस browser में fullscreen उपलब्ध नहीं है।";
+        }
+      } catch (_) {
+        status.textContent = "Fullscreen शुरू नहीं हो सका। Browser की अनुमति जाँचें।";
+      }
+    });
+
+    rotate.addEventListener("click", async () => {
+      const orientation = screen.orientation;
+      if (!orientation || typeof orientation.lock !== "function") {
+        status.textContent = "Rotation lock उपलब्ध नहीं है। मोबाइल की Auto-rotate setting चालू करें।";
+        return;
+      }
+      try {
+        if (document.fullscreenElement !== dialog && dialog.requestFullscreen) {
+          await dialog.requestFullscreen();
+        }
+        const nextMode = orientation.type.startsWith("landscape")
+          ? "portrait-primary"
+          : "landscape";
+        await orientation.lock(nextMode);
+        status.textContent = nextMode === "landscape"
+          ? "Landscape mode चालू है।"
+          : "Portrait mode चालू है।";
+      } catch (_) {
+        status.textContent = "Rotation lock इस device/browser में उपलब्ध नहीं है। Auto-rotate चालू करके मोबाइल घुमाएँ।";
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      full.textContent = document.fullscreenElement === dialog
+        ? "⤢ Exit Fullscreen"
+        : "⛶ Fullscreen";
+      if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+        try { screen.orientation.unlock(); } catch (_) {}
       }
     });
 

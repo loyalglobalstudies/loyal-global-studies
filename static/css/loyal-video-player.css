@@ -243,3 +243,58 @@ body.lvp-open {
   font-weight: 800;
   cursor: pointer;
 }
+
+/* LOYAL CLASSROOM PLAYER UPGRADE */
+.lvp-dialog:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: #061832;
+}
+
+.lvp-dialog:fullscreen .lvp-layout {
+  flex: 1;
+}
+
+.lvp-dialog:fullscreen .lvp-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.lvp-dialog:fullscreen .lvp-video {
+  width: 100%;
+  max-height: 78dvh;
+  aspect-ratio: 16 / 9;
+}
+
+.lvp-frame {
+  background: #000;
+}
+
+.lvp-controls button:focus-visible,
+.lvp-close:focus-visible,
+.lvp-launch:focus-visible {
+  outline: 3px solid #ffd45a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+  .lvp-dialog:fullscreen .lvp-sidebar {
+    display: none;
+  }
+
+  .lvp-dialog:fullscreen .lvp-video {
+    max-height: 75dvh;
+  }
+
+  .lvp-controls {
+    justify-content: center;
+  }
+
+  .lvp-controls button {
+    min-width: 105px;
+  }
+}
