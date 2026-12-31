@@ -228,8 +228,8 @@ BATCHES = [
     },
     {
         "slug": "upsc-crash-course-2026",
-        "name": "UPSC Crash Course 2026 — KGS",
-        "description": "KGS UPSC Crash Course 2026 की जानकारी और मूल कोर्स पेज।",
+        "name": "UPSC Crash Course 2026 — LOYAL Global Studies",
+        "description": "UPSC Crash Course 2026 की जानकारी और अध्ययन सामग्री।",
         "category": "UPSC"
     },
     {
@@ -353,6 +353,37 @@ BATCHES = [
         "description": "History Optional course in Hindi Medium with test series and copy evaluation.",
         "category": "UPSC Optional"
     },
+    {
+        'slug': 'rrb-group-d-2027',
+        'name': 'RRB Group D 2027 – Ultima Batch',
+        'description': 'Railway Group D 2027 online Hindi medium batch.',
+        'category': 'Railway Exams',
+    },
+    {
+        'slug': 'chemistry-foundation',
+        'name': 'Chemistry Foundation – Hindi Medium',
+        'description': 'Chemistry Foundation recorded batch.',
+        'category': 'Foundation',
+    },
+    {
+        'slug': 'physics-foundation-2026',
+        'name': 'Physics Foundation 2026 – Hindi Medium',
+        'description': 'Physics Foundation Hindi medium live batch.',
+        'category': 'Foundation',
+    },
+    {
+        'slug': 'upsc-prelims-crash-course-2027',
+        'name': 'UPSC Prelims Crash Course 2027',
+        'description': 'UPSC Prelims 2027 bilingual online crash course.',
+        'category': 'UPSC',
+    },
+    {
+        'slug': 'bpsc-aedo',
+        'name': 'BPSC AEDO Batch – Hindi Medium',
+        'description': 'BPSC AEDO Prelims and Mains Hindi medium online batch.',
+        'category': 'Bihar Exams',
+    },
+
 ]
 
 @app.route("/")
